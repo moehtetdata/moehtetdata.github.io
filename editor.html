@@ -191,6 +191,8 @@
 <button id="rcAdd" onclick="addRedeemCode()">➕ Code ဖန်တီးမယ်</button>
 <div id="rcStatus" style="margin-top:8px;font-size:14px"></div>
 <div id="codeList" style="margin-top:12px">ခဏစောင့်…</div>
+<h3 style="margin:18px 0 6px">📋 Code သုံးသွားသူများ</h3>
+<div id="claimsList" style="margin-top:6px">—</div>
 </section>
 
 <h2>📌 Content Library</h2>
@@ -261,13 +263,33 @@ function loadCodes(){
     if(!res || !res.ok){ el.textContent='Code စာရင်း ဖတ်မရဘူး — ခဏနေ ပြန်စမ်းပါ'; return; }
     var codes=res.codes||[];
     _rcList=codes;
-    if(!codes.length){ el.textContent='Code မရှိသေးဘူး — အပေါ်ကနေ အသစ်ဖန်တီးပါ'; return; }
-    var h='';
-    for(var i=0;i<codes.length;i++){
-      var c=codes[i];
-      h+='<div class="post"><span>🎁</span> <b>'+esc(c.code)+'</b><div>'+(c.points||0)+'P · '+(c.ts?new Date(c.ts).toLocaleDateString('en-GB'):'')+'</div><button class="del" onclick="delRedeemCodeByIdx('+i+')">🗑️ ဖျက်မယ်</button></div>';
+    var claims=res.claims||[];
+    var counts={};
+    for(var ci=0;ci<claims.length;ci++){ var cc=claims[ci].code; counts[cc]=(counts[cc]||0)+1; }
+    if(!codes.length){ el.textContent='Code မရှိသေးဘူး — အပေါ်ကနေ အသစ်ဖန်တီးပါ'; }
+    else {
+      var h='';
+      for(var i=0;i<codes.length;i++){
+        var c=codes[i];
+        var n=counts[c.code]||0;
+        h+='<div class="post"><span>🎁</span> <b>'+esc(c.code)+'</b><div>'+(c.points||0)+'P · '+(c.ts?new Date(c.ts).toLocaleDateString('en-GB'):'')+(n?(' · '+n+' ကြိမ် သုံးပြီးပြီ'):'')+'</div><button class="del" onclick="delRedeemCodeByIdx('+i+')">🗑️ ဖျက်မယ်</button></div>';
+      }
+      el.innerHTML=h;
     }
-    el.innerHTML=h;
+    var cl=document.getElementById('claimsList');
+    if(cl){
+      if(!claims.length){ cl.textContent='ခုထိ ဘယ်သူမှ Code မသုံးသေးဘူး'; }
+      else {
+        var ch='';
+        for(var j=0;j<claims.length;j++){
+          var cm=claims[j];
+          var who=cm.name||(cm.uid?('UID '+String(cm.uid).slice(0,8)):'—');
+          var dt=cm.ts?new Date(cm.ts).toLocaleString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+          ch+='<div class="post"><span>📋</span> <b>'+esc(who)+'</b><div>'+esc(cm.code)+' · '+(cm.points||0)+'P · '+dt+'</div></div>';
+        }
+        cl.innerHTML=ch;
+      }
+    }
   });
 }
 function addRedeemCode(){
