@@ -178,7 +178,22 @@
   <div id="status"></div>
   </section>
 
-  <h2>📌 Content Library</h2>
+  <section class="panel">
+<div class="panel-head">
+<div>
+<h2>🎁 Redeem Codes</h2>
+<p>Code နဲ့ Point တန်ဖိုး သတ်မှတ်ပြီး user တွေ Claim လုပ်လို့ရအောင် ဖန်တီးပါ။</p>
+</div>
+<span class="library-icon">🎁</span>
+</div>
+<label>Code <input id="rcCode" placeholder="ဥပမာ — MOEHTET50" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase"></label>
+<label>Point တန်ဖိုး <input id="rcPoints" type="number" min="1" max="1000" placeholder="ဥပမာ — 50"></label>
+<button id="rcAdd" onclick="addRedeemCode()">➕ Code ဖန်တီးမယ်</button>
+<div id="rcStatus" style="margin-top:8px;font-size:14px"></div>
+<div id="codeList" style="margin-top:12px">ခဏစောင့်…</div>
+</section>
+
+<h2>📌 Content Library</h2>
   <section class="panel">
   <div class="panel-head"><div><h2>တင်ထားပြီး Post များ</h2><p>Link ကူးတာ နဲ့ ဖျက်တာကို ဒီကနေ လုပ်နိုင်တယ်။</p></div><span class="library-icon">🗂️</span></div>
   <div id="list">ခဏစောင့်…</div>
@@ -211,6 +226,7 @@ function showApp(){
   document.getElementById('login').style.display='none';
   document.getElementById('app').style.display='block';
   loadList();
+  loadCodes();
 }
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function jsonp(params, cb){
@@ -235,6 +251,46 @@ function loadList(){
       h+='<div class="post"><span>'+esc(p.type)+'</span> <b>'+esc(p.title)+'</b><div>'+d+' · 👁 '+(p.views||0)+' views</div>'+(p.id? '<button class="cpy" onclick="copyPostLink(\''+p.id+'\')">🔗 Link ကူးမယ်</button>' : '')+(p.row? '<button class="del" onclick="delPost('+p.row+')">🗑️ ဖျက်မယ်</button>' : '')+'</div>';
     }
     el.innerHTML=h;
+  });
+}
+var _rcList=[];
+function loadCodes(){
+  jsonp({}, function(res){
+    var el=document.getElementById('codeList');
+    if(!el) return;
+    if(!res || !res.ok){ el.textContent='Code စာရင်း ဖတ်မရဘူး — ခဏနေ ပြန်စမ်းပါ'; return; }
+    var codes=res.codes||[];
+    _rcList=codes;
+    if(!codes.length){ el.textContent='Code မရှိသေးဘူး — အပေါ်ကနေ အသစ်ဖန်တီးပါ'; return; }
+    var h='';
+    for(var i=0;i<codes.length;i++){
+      var c=codes[i];
+      h+='<div class="post"><span>🎁</span> <b>'+esc(c.code)+'</b><div>'+(c.points||0)+'P · '+(c.ts?new Date(c.ts).toLocaleDateString('en-GB'):'')+'</div><button class="del" onclick="delRedeemCodeByIdx('+i+')">🗑️ ဖျက်မယ်</button></div>';
+    }
+    el.innerHTML=h;
+  });
+}
+function addRedeemCode(){
+  var code=document.getElementById('rcCode').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'');
+  var pts=parseInt(document.getElementById('rcPoints').value,10);
+  var st=document.getElementById('rcStatus');
+  if(!code){ st.textContent='⚠️ Code ရိုက်ထည့်ပါ'; return; }
+  if(!pts||pts<1){ st.textContent='⚠️ Point တန်ဖိုး ထည့်ပါ (1–1000)'; return; }
+  if(pts>1000) pts=1000;
+  var btn=document.getElementById('rcAdd'); btn.disabled=true; st.textContent='ဖန်တီးနေတယ်… ခဏစောင့်';
+  jsonp({action:'addCode', key:KEY, code:code, points:pts}, function(res){
+    btn.disabled=false;
+    if(res && res.ok){ st.textContent='✅ '+code+' ('+pts+'P) ဖန်တီးပြီးပြီ'; document.getElementById('rcCode').value=''; document.getElementById('rcPoints').value=''; loadCodes(); }
+    else { st.textContent='❌ ဖန်တီးလို့ မရဘူး — ' + ((res&&res.error)||'ပြန်စမ်းပါ'); }
+  });
+}
+function delRedeemCodeByIdx(idx){
+  var c=_rcList[idx]; if(!c) return;
+  if(!confirm('Code '+c.code+' ကို ဖျက်မလား?')) return;
+  jsonp({action:'deleteCode', key:KEY, code:c.code}, function(res){
+    var st=document.getElementById('rcStatus');
+    if(res && res.ok){ st.textContent='✅ '+c.code+' ဖျက်ပြီးပြီ'; loadCodes(); }
+    else { st.textContent='❌ ဖျက်လို့ မရဘူး — ' + ((res&&res.error)||'ပြန်စမ်းပါ'); }
   });
 }
 function copyPostLink(id){
