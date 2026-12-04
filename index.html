@@ -421,6 +421,8 @@ function start(posts){
   }
   render(posts);
 }
+/* Post link (#id) ကို site ဖွင့်ပြီးသား tab/app ထဲမှာ နှိပ်ရင် hash ပဲ ပြောင်းပြီး page reload မဖြစ်လို့ single post မပြဘူး — hash ပြောင်းတိုင်း ပြန်စစ်တယ် */
+window.addEventListener('hashchange', function(){ if(loaded && allPosts && allPosts.length){ start(allPosts); window.scrollTo(0,0); } });
 function copyLink(btn,id){
   var url='https://paingmoehtet.from-mm.dev/#'+id;
   var ta=document.createElement('textarea');
