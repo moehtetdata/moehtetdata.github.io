@@ -245,32 +245,13 @@
 </style>
 
 <style id="pv-dark">
-/* ===== PREVIEW ONLY: dark neon redesign (screenshot look) ===== */
-:root{--blue:#00c8ff;--blue2:#22ff88;--ink:#e9f0f8;--muted:#8fa1b8;--soft:#5f7089;--line:rgba(255,255,255,.10);--bg:#070b12;--gold:#f5a623}
-body{background:radial-gradient(700px 340px at 15% -40px,rgba(34,255,136,.12),transparent 60%),radial-gradient(640px 340px at 88% 60px,rgba(0,200,255,.12),transparent 60%),radial-gradient(600px 420px at 50% 115%,rgba(168,85,247,.12),transparent 65%),linear-gradient(180deg,#070b12,#0a0f1a 60%,#070b12);background-attachment:fixed}
-input::placeholder{color:var(--soft)}
-/* brighten hardcoded navy/blue svg strokes + fills for dark bg */
-[stroke="#13233d"]{stroke:#dbe7f3}[fill="#13233d"]{fill:#dbe7f3}
-[stroke="#0057d9"]{stroke:#00c8ff}[fill="#0057d9"]{fill:#00c8ff}
-[stroke="#0090ff"]{stroke:#22d3ee}[fill="#0090ff"]{fill:#22d3ee}
-[stroke="#f5a623"]{stroke:#ffb020}[fill="#f5a623"]{fill:#ffb020}
-/* preview badge + top nav */
-.pv-badge{background:linear-gradient(90deg,#f5a623,#ffcf5c);color:#3a2503;text-align:center;font-size:12.5px;font-weight:800;padding:8px 12px}
+/* New layout (theme-independent) — colors live in #pv-theme */
 .pv-nav{display:flex;gap:16px;align-items:center;overflow-x:auto;padding:14px 2px 6px;font-size:13px;white-space:nowrap;scrollbar-width:none}
 .pv-nav::-webkit-scrollbar{display:none}
 .pv-nav a{color:var(--muted);text-decoration:none;font-weight:700}
-.pv-nav a.on{color:#22ff88}
+.pv-nav a.on{color:var(--blue)}
 .pv-logo{font-weight:900;font-size:15px;letter-spacing:.05em;background:linear-gradient(90deg,#22ff88,#00c8ff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:2px}
-.pv-dark{color:var(--muted);font-weight:700}
-/* header + search */
-.avatar{background:linear-gradient(135deg,#00c8ff,#22ff88);color:#04121a}
-.auth-btn-h,.lang-btn{background:#131b2c;border-color:var(--line);color:var(--ink)}
-.lang-menu{background:#131b2c;border-color:var(--line)}
-.searchbar{background:rgba(255,255,255,.06);border-color:var(--line);box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.searchbar input{color:var(--ink)}
-.search-boy{background:#131b2c;box-shadow:0 2px 8px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.08)}
-/* hero */
-.balance-card{background:radial-gradient(420px 220px at 85% 0%,rgba(34,255,136,.14),transparent 60%),linear-gradient(118deg,#0d1526 0%,#0f1f3a 45%,#0e2a24 75%,#171233 100%);border:1px solid rgba(34,255,136,.25);box-shadow:0 24px 48px rgba(0,0,0,.45),0 0 40px rgba(34,255,136,.07)}
+.pv-dark{background:none;border:0;font:inherit;cursor:pointer;padding:0;color:var(--muted);font-weight:700;white-space:nowrap}
 .w-label{color:#22ff88}
 .w-big{color:#fff;font-size:26px;line-height:1.25;letter-spacing:.01em}
 .pv-hero-sub{color:#9fb0c6;font-size:14.5px;line-height:1.7;margin-top:10px}
@@ -280,20 +261,8 @@ input::placeholder{color:var(--soft)}
 .w-stars{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22);color:#fff}
 .star-pill{background:rgba(245,166,35,.16);border-color:rgba(245,166,35,.5);color:#ffcf5c}
 .hero-chip{background:#fff}
-.app-dl{background:linear-gradient(135deg,rgba(245,166,35,.18),rgba(245,166,35,.08));border-color:rgba(245,166,35,.4);color:#ffcf5c;box-shadow:0 10px 24px rgba(0,0,0,.3)}
-/* filter pills + popular */
-.quick{background:rgba(255,255,255,.05);border-color:var(--line);box-shadow:0 10px 24px rgba(0,0,0,.3)}
-.qa{color:var(--muted)}
-.qa-ic{background:rgba(255,255,255,.07)!important;box-shadow:none}
-.pop-sheet{background:linear-gradient(180deg,#0e1524,#0b1120);border:1px solid var(--line)}
-.tile{background:linear-gradient(160deg,#101827,#0c1220)!important;border:1px solid rgba(255,255,255,.08);box-shadow:0 8px 18px rgba(0,0,0,.3)}
-.tile .t-ic{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12);box-shadow:none}
-.pop-badge{background:linear-gradient(135deg,#22ff88,#00c8a0)}
-.promo{background:linear-gradient(135deg,rgba(245,166,35,.16),rgba(0,200,255,.10));border:1px solid rgba(245,166,35,.35);color:var(--ink)}
-.promo-ic{background:rgba(255,255,255,.08)}
-/* WHAT I DO */
 .pv-wido{margin-top:28px}
-.pv-sec-h{text-align:center;color:#22d3ee;font-size:15px;letter-spacing:.18em;font-weight:800;margin:0 0 14px}
+.pv-sec-h{text-align:center;color:var(--blue);font-size:15px;letter-spacing:.18em;font-weight:800;margin:0 0 14px}
 .pv-wgrid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:700px){.pv-wgrid{grid-template-columns:repeat(3,1fr)}}
 .pv-wcard{display:block;width:100%;font-family:inherit;cursor:pointer;background:#0e1626;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 18px;text-align:center;text-decoration:none}
@@ -306,8 +275,36 @@ input::placeholder{color:var(--soft)}
 .pv-wt{display:block;font-size:14px;letter-spacing:.06em;font-weight:800}
 .pv-wcard.b .pv-wt{color:#38bdf8}.pv-wcard.g .pv-wt{color:#22ff88}.pv-wcard.p .pv-wt{color:#c084fc}
 .pv-wd{display:block;color:#93a5bb;font-size:13.5px;line-height:1.7;margin-top:8px}
-/* feed cards */
-#feed .sec-title{justify-content:center;color:#22d3ee;letter-spacing:.14em;text-transform:uppercase;font-size:15px}
+#feed .sec-title{justify-content:center;color:var(--blue);letter-spacing:.14em;text-transform:uppercase;font-size:15px}
+body.searching .pv-wido,body.searching .pv-nav{display:none}
+@media(max-width:600px){.w-big{font-size:21px}}
+</style>
+<style id="pv-theme">
+/* Dark theme colors — disabling this block restores the original light look */
+:root{--blue:#00c8ff;--blue2:#22ff88;--ink:#e9f0f8;--muted:#8fa1b8;--soft:#5f7089;--line:rgba(255,255,255,.10);--bg:#070b12;--gold:#f5a623}
+body{background:radial-gradient(700px 340px at 15% -40px,rgba(34,255,136,.12),transparent 60%),radial-gradient(640px 340px at 88% 60px,rgba(0,200,255,.12),transparent 60%),radial-gradient(600px 420px at 50% 115%,rgba(168,85,247,.12),transparent 65%),linear-gradient(180deg,#070b12,#0a0f1a 60%,#070b12);background-attachment:fixed}
+input::placeholder{color:var(--soft)}
+[stroke="#13233d"]{stroke:#dbe7f3}[fill="#13233d"]{fill:#dbe7f3}
+[stroke="#0057d9"]{stroke:#00c8ff}[fill="#0057d9"]{fill:#00c8ff}
+[stroke="#0090ff"]{stroke:#22d3ee}[fill="#0090ff"]{fill:#22d3ee}
+[stroke="#f5a623"]{stroke:#ffb020}[fill="#f5a623"]{fill:#ffb020}
+.avatar{background:linear-gradient(135deg,#00c8ff,#22ff88);color:#04121a}
+.auth-btn-h,.lang-btn{background:#131b2c;border-color:var(--line);color:var(--ink)}
+.lang-menu{background:#131b2c;border-color:var(--line)}
+.searchbar{background:rgba(255,255,255,.06);border-color:var(--line);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.searchbar input{color:var(--ink)}
+.search-boy{background:#131b2c;box-shadow:0 2px 8px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.08)}
+.balance-card{background:radial-gradient(420px 220px at 85% 0%,rgba(34,255,136,.14),transparent 60%),linear-gradient(118deg,#0d1526 0%,#0f1f3a 45%,#0e2a24 75%,#171233 100%);border:1px solid rgba(34,255,136,.25);box-shadow:0 24px 48px rgba(0,0,0,.45),0 0 40px rgba(34,255,136,.07)}
+.app-dl{background:linear-gradient(135deg,rgba(245,166,35,.18),rgba(245,166,35,.08));border-color:rgba(245,166,35,.4);color:#ffcf5c;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.quick{background:rgba(255,255,255,.05);border-color:var(--line);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.qa{color:var(--muted)}
+.qa-ic{background:rgba(255,255,255,.07)!important;box-shadow:none}
+.pop-sheet{background:linear-gradient(180deg,#0e1524,#0b1120);border:1px solid var(--line)}
+.tile{background:linear-gradient(160deg,#101827,#0c1220)!important;border:1px solid rgba(255,255,255,.08);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.tile .t-ic{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12);box-shadow:none}
+.pop-badge{background:linear-gradient(135deg,#22ff88,#00c8a0)}
+.promo{background:linear-gradient(135deg,rgba(245,166,35,.16),rgba(0,200,255,.10));border:1px solid rgba(245,166,35,.35);color:var(--ink)}
+.promo-ic{background:rgba(255,255,255,.08)}
 .card{background:#101827;border:1px solid rgba(255,255,255,.09);box-shadow:0 10px 26px rgba(0,0,0,.35)}
 .card h2{color:#fff}
 .card p{color:#a7b6ca}
@@ -316,11 +313,9 @@ input::placeholder{color:var(--soft)}
 .search-meta{background:#101827;border-color:var(--line);color:var(--ink);box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .search-empty{background:#101827;border-color:var(--line);color:var(--ink)}
 footer{color:var(--muted)}
-/* bottom nav */
 .bottom-nav{background:rgba(10,15,26,.94);border-color:var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.45)}
 .bottom-nav a{color:var(--muted)}
 .bottom-nav a.active{color:#22ff88}
-/* modals */
 .spin-box,.app-box{background:linear-gradient(160deg,#131b2c,#0d1424);border:1px solid rgba(255,255,255,.12);color:var(--ink)}
 .egg-box{background:linear-gradient(180deg,#16283a,#0e1a2c);border:1px solid rgba(255,255,255,.12)}
 .spin-box h3,.app-box h3{color:#fff}
@@ -341,9 +336,14 @@ footer{color:var(--muted)}
 .pf-row{border-color:var(--line);color:var(--ink)}
 .pf-row span{color:var(--muted)}
 .pf-verify{color:var(--muted)}
-body.searching .pv-wido,body.searching .pv-nav{display:none}
-@media(max-width:600px){.w-big{font-size:21px}}
 </style>
+<script>
+/* Theme toggle: dark (default) / light — remembers the choice per device */
+function applyTheme(mode){var t=document.getElementById('pv-theme');if(!t)return;var light=(mode==='light');t.disabled=light;var b=document.getElementById('themeBtn');if(b)b.textContent=light?'\u2600\uFE0F Light Mode':'\uD83C\uDF19 Dark Mode';}
+function toggleTheme(){var t=document.getElementById('pv-theme');var light=!(t&&t.disabled);var mode=light?'light':'dark';try{localStorage.setItem('mh_theme',mode);}catch(e){}applyTheme(mode);}
+try{var _m=localStorage.getItem('mh_theme');if(_m==='light'){var _t=document.getElementById('pv-theme');if(_t)_t.disabled=true;}}catch(e){}
+document.addEventListener('DOMContentLoaded',function(){try{applyTheme(localStorage.getItem('mh_theme')||'dark');}catch(e){applyTheme('dark');}});
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -351,7 +351,7 @@ body.searching .pv-wido,body.searching .pv-nav{display:none}
     <div class="greet-left"><div class="avatar">M<span class="avatar-check">✓</span></div><div><div class="greet" id="greetText">မင်္ဂလာပါ 👋</div><div class="gname">MoeHtet Tech Sharing</div></div></div>
     <div class="lang-wrap"><button class="auth-btn-h" id="authBtn" onclick="openAuth()" aria-label="Login">👤</button><button class="lang-btn" id="langBtn" onclick="toggleLangMenu(event)" aria-label="Language"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#13233d" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg></button><div class="lang-menu" id="langMenu"><button onclick="setLang('my')">🇲🇲 မြန်မာ<span class="tick" id="tickMy">✓</span></button><button onclick="setLang('en')">🇬🇧 English<span class="tick" id="tickEn">✓</span></button></div></div>
   </div>
-  <nav class="pv-nav"><span class="pv-logo">MOE HTET</span><a href="./" class="on">Home</a><a href="#feed" onclick="jumpFilter(event,'')">Projects</a><a href="#feed" onclick="jumpFilter(event,'')">Short Stories</a><a href="https://github.com/moehtetdata/moehtet/releases/download/v0.3.3/MoeHtet.apk" target="_blank" rel="noopener">APK Modding</a><a href="#feed" onclick="jumpFilter(event,'App')">App Dev</a><span class="pv-dark">🌙 Dark Mode</span></nav>
+  <nav class="pv-nav"><span class="pv-logo">MOE HTET</span><a href="./" class="on">Home</a><a href="#feed" onclick="jumpFilter(event,'')">Projects</a><a href="#feed" onclick="jumpFilter(event,'')">Short Stories</a><a href="https://github.com/moehtetdata/moehtet/releases/download/v0.3.3/MoeHtet.apk" target="_blank" rel="noopener">APK Modding</a><a href="#feed" onclick="jumpFilter(event,'App')">App Dev</a><button class="pv-dark" id="themeBtn" onclick="toggleTheme()">🌙 Dark Mode</button></nav>
   <div class="search-stick"><div class="searchbar"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#13233d" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><input id="search" type="search" placeholder="Post ရှာရန်…" oninput="onSearch(this)"><span class="search-boy" aria-hidden="true"><svg viewBox="0 0 72 52" width="46" height="34" role="img"><rect class="scr" x="40" y="6" width="26" height="19" rx="3" fill="#6d7f94"/><rect x="43" y="9" width="20" height="3" rx="1.5" fill="#fff" opacity=".85"/><rect x="43" y="14" width="14" height="2.5" rx="1.25" fill="#e8eef4"/><rect x="50" y="25" width="6" height="5" fill="#4a5a6d"/><rect x="43" y="30" width="20" height="3" rx="1.5" fill="#66788c"/><rect x="38" y="35" width="28" height="6" rx="3" fill="#8fa0b1" stroke="#6d7f94"/><g class="boy-head"><circle cx="17" cy="13" r="9.5" fill="#f9edd2" stroke="#d9bd7a" stroke-width="1"/><circle cx="8.5" cy="8" r="2.2" fill="#f9edd2" stroke="#d9bd7a" stroke-width="1"/><circle cx="25.5" cy="8" r="2.2" fill="#f9edd2" stroke="#d9bd7a" stroke-width="1"/><ellipse cx="17" cy="14.5" rx="6.5" ry="5.5" fill="#fff8e6"/><circle cx="11" cy="16.5" r="1.6" fill="#f7a8b8" opacity=".85"/><circle cx="23" cy="16.5" r="1.6" fill="#f7a8b8" opacity=".85"/><path d="M7.25 13.75V9.25a9.75 9.75 0 0 1 19.5 0v4.5" fill="none" stroke="#d9c49a" stroke-width="3" stroke-linecap="round"/><rect x="4.25" y="10" width="5.25" height="9.75" rx="2.6" fill="#e2cfa3" stroke="#c9b183" stroke-width=".6"/><rect x="24.5" y="10" width="5.25" height="9.75" rx="2.6" fill="#e2cfa3" stroke="#c9b183" stroke-width=".6"/><circle cx="13.6" cy="13.75" r="1.3" fill="#13233d"/><circle cx="20.4" cy="13.75" r="1.3" fill="#13233d"/><circle cx="13.2" cy="13.3" r=".45" fill="#fff"/><circle cx="20" cy="13.3" r=".45" fill="#fff"/><path d="M14 17.5q3 2.25 6 0" fill="none" stroke="#13233d" stroke-width="1.5" stroke-linecap="round"/></g><g class="boy-body"><path d="M7 26 Q7 22 11 22 L23 22 Q27 22 27 26 L27 40 L7 40 Z" fill="#f3e3c2" stroke="#d9bd7a" stroke-width="1"/><ellipse cx="17" cy="34" rx="6" ry="4.5" fill="#fdf3dd"/><g class="arm-l"><path d="M24 28 L38 35" stroke="#e8d09a" stroke-width="4.5" stroke-linecap="round"/><circle cx="38" cy="35" r="2.6" fill="#fdf3dd" stroke="#d9bd7a" stroke-width=".8"/></g><g class="arm-r"><path d="M23 33 L39 38" stroke="#e8d09a" stroke-width="4.5" stroke-linecap="round"/><circle cx="39" cy="38" r="2.6" fill="#fdf3dd" stroke="#d9bd7a" stroke-width=".8"/></g></g></svg></span></div>
   </div><div class="balance-card"><div class="hero-copy">
     <div class="w-label" id="wLabel">MOEHTET TECH SHARING</div>
