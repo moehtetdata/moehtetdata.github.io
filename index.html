@@ -187,6 +187,7 @@
     color:var(--muted) !important; box-shadow:0 8px 24px rgba(19,35,61,.06);
   }
   footer{text-align:center; color:var(--soft); font-size:13px; padding:8px 20px 14px}
+.footlinks{text-align:center;font-size:13px;padding:0 20px 16px}.footlinks a{color:var(--soft);text-decoration:none}.footlinks a:hover{text-decoration:underline}
   .bottom-nav{
     position:fixed; left:0; right:0; bottom:0; z-index:50;
     background:rgba(255,255,255,.96); backdrop-filter:blur(14px);
@@ -390,6 +391,7 @@ document.addEventListener('DOMContentLoaded',function(){try{applyTheme(localStor
   <div class="state-card"><div class="spinner"></div><div id="loadText">Post တွေ ယူနေတယ်…</div><small id="loadWait">ခဏစောင့်ပါ</small></div>
 </main>
 <footer id="footText">© MoeHtet — နည်းပညာ Sharing</footer>
+<div class="footlinks"><a href="privacy.html">Privacy Policy</a> · <a href="https://t.me/PMH2001">Contact</a></div>
 <nav class="bottom-nav"><div class="bn-in">
   <a href="./" class="active"><span class="bn-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span><span id="nHome">Home</span></a>
   <a href="#feed" onclick="jumpFilter(event,'')"><span class="bn-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg></span><span id="nPosts">Posts</span></a>
